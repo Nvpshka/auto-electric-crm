@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Автоэлектрик CRM</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1976D2">
+</head>
+<body>
+    <header>
+        <h1>⚡ Автоэлектрик</h1>
+        <div id="sync-status" class="sync-status">🔄 Синхронизировано</div>
+    </header>
+    
+    <nav class="tabs">
+        <button class="tab-btn active" data-tab="clients">Клиенты</button>
+        <button class="tab-btn" data-tab="visits">Посещения</button>
+        <button class="tab-btn" data-tab="add">➕ Добавить</button>
+    </nav>
+    
+    <main>
+        <!-- Вкладка Клиенты -->
+        <section id="clients-tab" class="tab-content active">
+            <div class="search-box">
+                <input type="text" id="client-search" placeholder="Поиск по имени, телефону или авто...">
+            </div>
+            <div id="clients-list" class="clients-list">
+                <!-- Сюда будут подгружаться клиенты -->
+                <div class="loading">Загрузка...</div>
+            </div>
+        </section>
+        
+        <!-- Вкладка Посещения -->
+        <section id="visits-tab" class="tab-content">
+            <div id="visits-list" class="visits-list">
+                <!-- История посещений -->
+            </div>
+        </section>
+        
+        <!-- Вкладка Добавления -->
+        <section id="add-tab" class="tab-content">
+            <form id="add-client-form" class="add-form">
+                <h3>Новый клиент</h3>
+                <input type="text" id="client-name" placeholder="ФИО" required>
+                <input type="tel" id="client-phone" placeholder="Телефон" required>
+                <input type="text" id="client-car" placeholder="Госномер" required>
+                <input type="text" id="client-model" placeholder="Марка/модель">
+                <textarea id="client-comment" placeholder="Комментарий"></textarea>
+                <button type="submit">Сохранить клиента</button>
+            </form>
+            
+            <hr>
+            
+            <form id="add-visit-form" class="add-form">
+                <h3>Новое посещение</h3>
+                <select id="visit-client" required>
+                    <option value="">Выберите клиента</option>
+                </select>
+                <input type="text" id="visit-work" placeholder="Выполненные работы" required>
+                <input type="number" id="visit-cost" placeholder="Стоимость" required>
+                <select id="visit-status">
+                    <option value="Оплачено">Оплачено</option>
+                    <option value="Не оплачено">Не оплачено</option>
+                </select>
+                <button type="submit">Записать посещение</button>
+            </form>
+        </section>
+    </main>
+    <script src="https://unpkg.com/dexie@3.2.3/dist/dexie.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
