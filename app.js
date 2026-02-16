@@ -1,5 +1,5 @@
 // Конфигурация
-const API_URL = 'ВАШ_URL_ВЕБ_ПРИЛОЖЕНИЯ_ИЗ_ШАГА_1.3'; // вставьте сюда!
+const API_URL = 'https://script.google.com/macros/s/AKfycbxQcJ81I54_TF1Ev-bn-Fz_DNbCSNDBrTtRCa98aTPm2IBVEGgWdnAzRgRsGb0eru0i/exec'; // вставьте сюда!
 
 // Настройка локальной базы данных (IndexedDB)
 const db = new Dexie('AutoElectricCRM');
